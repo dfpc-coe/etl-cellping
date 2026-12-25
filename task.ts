@@ -5,6 +5,9 @@ import ETL, { SchemaType, handler as internal, local, DataFlowType, InvocationTy
 import { parsePings, htmlToText } from './lib/parsers/index.js';
 import { pingFeatures } from './lib/features.js';
 
+const MAX_TEXT = 100_000;
+const MAX_HTML = 200_000;
+
 const InputSchema = Type.Object({
     'Uncertainty': Type.Boolean({
         default: true,
@@ -50,8 +53,8 @@ export default class Task extends ETL {
     async email(message: EmailMessage): Promise<void> {
         const env = await this.env(InputSchema);
 
-        let pings = parsePings(message.text || '');
-        if (pings.length === 0 && message.html) pings = parsePings(htmlToText(message.html));
+        let pings = parsePings((message.text || '').slice(0, MAX_TEXT));
+        if (pings.length === 0 && message.html) pings = parsePings(htmlToText(message.html.slice(0, MAX_HTML)));
 
         if (pings.length === 0) {
             console.error(`not ok - email ${message.id} does not contain a known location format`);

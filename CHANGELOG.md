@@ -10,11 +10,18 @@
 
 ## Version History
 
+### Pending Release
+
+### v1.6.0 - 2026-12-25
+
+- :bug: A very large email could stall the Layer in the location parser - only the first 100 KB of text, or 200 KB of HTML, is parsed
+- :bug: A timezone named `constructor` threw in place of being reported as unknown
+- :arrow_up: Update `@tak-ps/node-safeurl` to v1.11.0 - guards the connect address against DNS rebinding and drops credential headers on a cross-origin redirect
+- :rocket: Pass the tag name to the release workflow through the environment & add a `.dockerignore`
+
 ### v1.5.0
 
 - :arrow_up: Update Core Dependencies
-
-### Pending Release
 
 ### v1.4.0 - 2026-11-17
 
@@ -33,9 +40,6 @@
 ### v1.1.0
 
 - :arrow_up: Update Core Dependencies
-
-### Pending Release
-
 - :tada: Receive carrier location emails via the `Email` invocation of `@tak-ps/etl@10.22` & submit each location as a point with a circle of its uncertainty
 - :tada: Add the `tmobile` parser for T-Mobile location emails
 - :tada: Add the `Uncertainty` option to disable the uncertainty circle
@@ -47,4 +51,3 @@
 ### v1.0.0
 
 - :rocket: Initial Approach
-

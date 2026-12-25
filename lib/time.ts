@@ -45,7 +45,7 @@ const ZONES: Record<string, number> = {
 export function parseOffset(zone: string): number | null {
     const name = zone.trim().replaceAll(/\s+/g, ' ').toLowerCase();
 
-    if (name in ZONES) return ZONES[name];
+    if (Object.hasOwn(ZONES, name)) return ZONES[name];
 
     const offset = name.match(/^(?:utc|gmt)? ?([+-])(\d{1,2})(?::?(\d{2}))?$/);
     if (!offset) return null;
